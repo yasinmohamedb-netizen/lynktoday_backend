@@ -99,7 +99,7 @@ router.post("/", enquiryLimiter, async (req, res) => {
 
         await sendEmail({
             to: INBOX,
-            subject: `Website enquiry: ${category} — ${name}`,
+            subject: `Website enquiry: ${category.replace(/[\\r\\n]+/g, " ")} - ${name.replace(/[\\r\\n]+/g, " ")}`,
             text,
             html: `<!doctype html><html><body style="margin:0;padding:24px;background:#f5f7fa;font-family:Arial,sans-serif;color:#334155"><div style="max-width:680px;margin:auto;background:#fff;border:1px solid #e2e8f0;border-radius:12px;overflow:hidden"><div style="padding:22px 26px;background:#3B5B7A;color:#fff"><h2 style="margin:0">LynkToday Freight &amp; Logistics</h2><p style="margin:7px 0 0;color:#eaf1f7">New website enquiry</p></div><div style="padding:24px"><table style="width:100%;border-collapse:collapse">${rows}</table><p style="margin:22px 0 0;color:#64748b;font-size:12px">Reply directly to this email to contact the enquirer.</p></div></div></body></html>`
         });
