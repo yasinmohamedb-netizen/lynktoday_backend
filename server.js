@@ -71,6 +71,9 @@ const adminSidebarRoutes =
 const emailRoutes =
     require("./routes/emailRoutes");
 
+const publicEnquiryRoutes =
+    require("./routes/publicEnquiryRoutes");
+
 // ============================================================
 // SOCKET MANAGER
 // ============================================================
@@ -375,6 +378,12 @@ app.use(
 app.use(
     "/api/v1/email",
     emailRoutes
+);
+
+// Public website enquiries (quote requests and general questions).
+app.use(
+    "/api/v1/public-enquiries",
+    publicEnquiryRoutes
 );
 
 // ------------------------------------------------------------
