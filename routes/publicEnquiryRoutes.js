@@ -74,15 +74,17 @@ router.post("/", enquiryLimiter, async (req, res) => {
             "Company": clean(body.company, 160),
             "Email": email,
             "Phone": phone,
+            "Enquiring as": clean(body.enquirerType, 100),
             "Service": clean(body.service, 120),
             "Shipment type": clean(body.shipmentType, 80),
             "Mode": clean(body.mode, 80),
-            "Origin": clean(body.origin, 180),
-            "Destination": clean(body.destination, 180),
-            "Cargo description": clean(body.cargoDescription, 1500),
+            "Origin / supplier location": clean(body.origin, 180),
+            "Destination / target market": clean(body.destination, 180),
+            "Product / cargo description": clean(body.cargoDescription, 1500),
+            "Required quantity": clean(body.quantity, 180),
             "Weight / dimensions": clean(body.weightDimensions, 300),
             "Incoterms": clean(body.incoterms, 80),
-            "Ready date": clean(body.readyDate, 40),
+            "Expected timeline": clean(body.readyDate, 100),
             "Additional details": clean(body.additionalDetails, 2500),
             "Message": message,
             "Submitted at": new Date().toISOString()
@@ -99,9 +101,9 @@ router.post("/", enquiryLimiter, async (req, res) => {
 
         await sendEmail({
             to: INBOX,
-            subject: `Website enquiry: ${category.replace(/[\r\n]+/g, " ")} - ${name.replace(/[\r\n]+/g, " ")}`,
+            subject: `LynkToday trade enquiry: ${category.replace(/[\r\n]+/g, " ")} - ${name.replace(/[\r\n]+/g, " ")}`,
             text,
-            html: `<!doctype html><html><body style="margin:0;padding:24px;background:#f5f7fa;font-family:Arial,sans-serif;color:#334155"><div style="max-width:680px;margin:auto;background:#fff;border:1px solid #e2e8f0;border-radius:12px;overflow:hidden"><div style="padding:22px 26px;background:#3B5B7A;color:#fff"><h2 style="margin:0">LynkToday Freight &amp; Logistics</h2><p style="margin:7px 0 0;color:#eaf1f7">New website enquiry</p></div><div style="padding:24px"><table style="width:100%;border-collapse:collapse">${rows}</table><p style="margin:22px 0 0;color:#64748b;font-size:12px">Reply directly to this email to contact the enquirer.</p></div></div></body></html>`
+            html: `<!doctype html><html><body style="margin:0;padding:24px;background:#f5f7fa;font-family:Arial,sans-serif;color:#334155"><div style="max-width:680px;margin:auto;background:#fff;border:1px solid #e2e8f0;border-radius:12px;overflow:hidden"><div style="padding:22px 26px;background:#3B5B7A;color:#fff"><h2 style="margin:0">LynkToday</h2><p style="margin:7px 0 0;color:#eaf1f7">New trade and sourcing enquiry</p></div><div style="padding:24px"><table style="width:100%;border-collapse:collapse">${rows}</table><p style="margin:22px 0 0;color:#64748b;font-size:12px">Reply directly to this email to contact the enquirer.</p></div></div></body></html>`
         });
 
         return res.status(200).json({
